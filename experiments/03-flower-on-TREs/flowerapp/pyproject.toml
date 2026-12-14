@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fair-fuse-flower"
+version = "1.0.0"
+description = "Flower deployment app for the FAIR-FUSE regional LSTM experiment"
+requires-python = ">=3.11"
+dependencies = [
+    "flwr==1.45.0",
+    "numpy",
+    "openpyxl",
+    "pandas",
+    "scikit-learn",
+    "torch",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["fair_fuse_flower"]
+
+[tool.flwr.app]
+publisher = "FAIR-FUSE"
+fab-include = ["fair_fuse_flower/*.py"]
+
+[tool.flwr.app.components]
+serverapp = "fair_fuse_flower.server_app:app"
+clientapp = "fair_fuse_flower.client_app:app"
+
+[tool.flwr.app.config]
+num-server-rounds = 200
+learning-rate = 0.003
+seed = 1
+reset-optimizer = false
+full-series-scaler = false
+output-dir = "results/flower-distributed"
